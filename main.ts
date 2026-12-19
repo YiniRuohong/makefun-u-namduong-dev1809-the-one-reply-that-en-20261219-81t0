@@ -22,12 +22,6 @@ export function validateEntry(text: string): Check {
   return { ok: true, reason: "ok" };
 }
 
-export function assertSentence(text: string): void {
-  if (text !== text.trimEnd() || text.length < MIN_LENGTH || text.length > MAX_LENGTH) {
-    throw new Error("sentence must have no trailing whitespace and be 1-199 characters");
-  }
-}
-
 export async function writeEntry(text: string): Promise<string> {
   const target = resolve(process.env.MAKEFUN_OUTPUT ?? "/output/entry.txt");
   await mkdir(dirname(target), { recursive: true });
@@ -35,19 +29,25 @@ export async function writeEntry(text: string): Promise<string> {
   return target;
 }
 
-async function run(): Promise<void> {
-  const entry = SENTENCE;
+export function assertSentence(text: string): void {
+  const length = text.length;
+  const clean = text === text.trimEnd();
+  const sized = length >= MIN_LENGTH && length <= MAX_LENGTH;
+  if (!clean || !sized) {
+    throw new Error("sentence must have no trailing whitespace and be 1-199 characters");
+  }
+}
 
-  assertSentence(entry);
-  const check = validateEntry(entry);
+async function run(): Promise<void> {
+  const check = validateEntry(SENTENCE);
   if (!check.ok) {
     console.error(`entry rejected: ${check.reason}`);
     process.exit(1);
   }
 
-  const target = await writeEntry(entry);
+  const target = await writeEntry(SENTENCE);
   console.log(`wrote ${target}`);
-  console.log(`length: ${entry.length}`);
+  console.log(`length: ${SENTENCE.length}`);
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

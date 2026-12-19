@@ -1,2 +1,2 @@
 export const SENTENCE =
-  "Tribunal ruling: both sides are right, the dip has veto power, and dinner is at six. Bring chips, not citations. Adjourned.";
+  "Ruling: this argument is now a rumor, the rumor is now a potluck, and hosting rights go to whoever replies next. Adjourned.";
